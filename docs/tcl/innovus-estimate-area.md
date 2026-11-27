@@ -46,4 +46,4 @@ echo "The estimated area is $total_estimate_area um^2."
 
 - [TCL 脚本](./index.md)
 - [示例：统计 cell 数量](./report-cells.md)
-- [Innovus 02 Floorplan](./innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](./t12nm-flow/innovus-02-floorplan.md)

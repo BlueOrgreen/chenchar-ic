@@ -61,7 +61,11 @@ u_xxx_dpu 全部挤在左上 → 高亮一片蓝，很漂亮
 ![alt text](./images/cts-skew-report.png)
 
 
-**CTS skew结果：coreclk 的 skew_group: avg skew是 305ps、max skew是 328ps， target_skew 设置20ps**
+**CTS skew结果：coreclk 的 skew_group**: 
+
+1.**latency在 380ps**
+
+2.**skew 在35ps**
 
 #### T12nm 检查了哪些 view？
 
@@ -76,10 +80,26 @@ u_xxx_dpu 全部挤在左上 → 高亮一片蓝，很漂亮
 
 ## 跟T12nm比较
 
-double patterning工艺
-设计低功耗设计，power switch、多电源设计
-placement做 early clock flow
-routing做 power aware routing(让routing 遵守更多的约束)
+1. double patterning工艺(有double patterning spacing、手工娜线改线很难解决线spacing问题也是由于触碰到double patterning drc问题)
+
+2. dual rail 双规
+
+3. std cell 的 M2有很多 cell Blockage ,容易有drc问题（体现在做完postRoute 准备做chipFinish时检查drc）
+
+4. 设计低功耗设计，power switch、多电源设计
+
+5. placement做 early clock flow
+
+6. routing做 power aware routing(让routing 遵守更多的约束)
+
+
+## double patterning spacing
+
+![T12nm 版图局部示意](./images/design-scale-placement-detail.png)
+
+不同的std cell pin之间相同颜色的mask存在spacing问题，在12nm解决是用2套库，去换std cell的color
+
+用脚本查看 color **dbGet selected。topMask**  更改color **dbGet selected.botMask <value>**
 
 ## 备注
 

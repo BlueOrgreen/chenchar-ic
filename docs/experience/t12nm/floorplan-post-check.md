@@ -36,4 +36,4 @@ date: 2026-09-20
 
 - [T12nm · FinFET Row 角处 EndCap 类型不同](./endcap-row-corner.md)
 - [T12nm · Dirty Memory 靠近 IO Port](./dirty-memory-near-io.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)

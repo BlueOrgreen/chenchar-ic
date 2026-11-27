@@ -60,7 +60,7 @@ editDelete -subclass dual_rail_via1
 ## 相关笔记
 
 - [TCL 脚本](./index.md)
-- [Innovus 03 Powerplan](./innovus-03-powerplan.md)
-- [Power Switch Stapling Stripe（power_stape_pso）](./power-stape-pso.md)
+- [Innovus 03 Powerplan](./t12nm-flow/innovus-03-powerplan.md)
+- [Power Switch Stapling Stripe（power_stape_pso）](./t12nm-flow/power-stape-pso.md)
 - [M10 Power Stripe（addStripe M10）](./m10-power-stripe.md)
 - [T12nm · Powerplan 做什么](../experience/t12nm/powerplan.md)

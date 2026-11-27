@@ -222,19 +222,19 @@ Core 区 `PSO_CORE_` 同样是 `-horizontalPitch 30`、`-skipRows 4`；边界 `P
 
 ## 原图
 
-![floorplan 1](./images/innovus-02-floorplan-1.png)
+![floorplan 1](../images/innovus-02-floorplan-1.png)
 
-![floorplan 2](./images/innovus-02-floorplan-2.png)
+![floorplan 2](../images/innovus-02-floorplan-2.png)
 
-![floorplan 3](./images/innovus-02-floorplan-3.png)
+![floorplan 3](../images/innovus-02-floorplan-3.png)
 
-![floorplan 4](./images/innovus-02-floorplan-4.png)
+![floorplan 4](../images/innovus-02-floorplan-4.png)
 
-![floorplan 5](./images/innovus-02-floorplan-5.png)
+![floorplan 5](../images/innovus-02-floorplan-5.png)
 
 ## 相关笔记
 
-- [TCL 脚本](./index.md)
+- [TCL 脚本](../index.md)
 - [Innovus 01 Import Design](./innovus-01-import-design.md)
-- [Innovus CCOpt CTS 脚本](./innovus-ccopt-cts.md)
-- [T12nm · Power Switch：Core / Channel 与边界](../experience/t12nm/power-switch-core-channel.md)
+- [Innovus CCOpt CTS 脚本](../innovus-ccopt-cts.md)
+- [T12nm · Power Switch：Core / Channel 与边界](../../experience/t12nm/power-switch-core-channel.md)

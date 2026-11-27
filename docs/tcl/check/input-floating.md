@@ -12,6 +12,8 @@ date: 2026-09-18
 
 Place 后用 `dbGet` 检查 input floating pin 的完整 Tcl 过程（由两张连续截图拼合）。
 
+**服务器地址： /home_new/top_data/scripts/check_input_floating
+
 ## 完整脚本
 
 ```tcl

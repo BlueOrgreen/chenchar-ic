@@ -121,7 +121,7 @@ connect_supply_net VSS -ports {VSS}
 - [T12nm · Isolation Cell](./isolation-cell.md)
 - [T12nm · Macro / Std Cell 供电（Global→Switch→Local→Memory）](./pg-term-local-vdd.md)
 - [T12nm · Power Switch：Core / Channel 与边界](./power-switch-core-channel.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)
 
 ## 附录：本项目 UPF 完整脚本（截图拼合）
 
@@ -233,6 +233,30 @@ create_pst PD_CPU_PST -supplies [list VDD_CORE VDD_LOCAL VSS]
 add_pst_state PST_PD1_ON           -pst PD_CPU_PST -state {NOR_VOL NOR_VOL GND} ;#all on
 add_pst_state PST_PD2_OFF          -pst PD_CPU_PST -state {NOR_VOL OFF_VOL GND} ;#all off
 ```
+
+
+## 如何理解 PST
+
+**电源状态表** 描述供电状态
+
+1. **add_port_state**：给每个电源口登记“状态名 + 电压值”
+
+2. **create_pst**：声明这张表有哪些 supply、按什么顺序排
+
+3. **add_pst_state**：一行 = 一个合法状态
+
+
+## 如何 你的 upf 是否导入成功
+
+1. 看日志有没有相关关键字
+
+**read_power_intent** 后看日志有没有 Cannot find ... 、no state defined、not inserted等关键字
+
+2. 把意图打出来逐条核对 （**reportPowerDomain**）
+
+**reportPowerDomain -file ../report/floorplan/power_domain.rpt**
+
+看 PD_PSO 和 PD_AW_ON 两个域都建出来了，名字与 UPF 一致 
 
 ### 脚本解析
 

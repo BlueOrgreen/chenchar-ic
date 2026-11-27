@@ -36,7 +36,7 @@ date: 2026-09-22
 
 ## Via Stapling
 
-![alt text](./images/addStripe.png)
+![alt text](../images/addStripe.png)
 
 {X1 X2 X3}
 
@@ -561,68 +561,68 @@ foreach llx $pso_llx_list {
 
 图 1（editDelete、globalNetConnect、tracks 与 route blockage）：
 
-![图 1：editDelete、globalNetConnect、tracks 与 route blockage](./images/power-stape-pso-1.png)
+![图 1：editDelete、globalNetConnect、tracks 与 route blockage](../images/power-stape-pso-1.png)
 
 图 2（sroute M1 rail、M2 dual rail 与 M1/M2 R0 stapling）：
 
-![图 2：sroute M1 rail、M2 dual rail 与 M1/M2 R0 stapling](./images/power-stape-pso-2.png)
+![图 2：sroute M1 rail、M2 dual rail 与 M1/M2 R0 stapling](../images/power-stape-pso-2.png)
 
 图 3（M3 / M4 R0 stapling）：
 
-![图 3：M3 / M4 R0 stapling](./images/power-stape-pso-3.png)
+![图 3：M3 / M4 R0 stapling](../images/power-stape-pso-3.png)
 
 图 4（M5 / M6 / M7 R0 stapling）：
 
-![图 4：M5 / M6 / M7 R0 stapling](./images/power-stape-pso-4.png)
+![图 4：M5 / M6 / M7 R0 stapling](../images/power-stape-pso-4.png)
 
 图 5（M8 R0 与 M1 / M2 MX stapling）：
 
-![图 5：M8 R0 与 M1 / M2 MX stapling](./images/power-stape-pso-5.png)
+![图 5：M8 R0 与 M1 / M2 MX stapling](../images/power-stape-pso-5.png)
 
 图 6（M3 / M4 MX stapling）：
 
-![图 6：M3 / M4 MX stapling](./images/power-stape-pso-6.png)
+![图 6：M3 / M4 MX stapling](../images/power-stape-pso-6.png)
 
 图 7（M5 / M6 / M7 MX stapling）：
 
-![图 7：M5 / M6 / M7 MX stapling](./images/power-stape-pso-7.png)
+![图 7：M5 / M6 / M7 MX stapling](../images/power-stape-pso-7.png)
 
 图 8（M8 MX、pso_llx_list 与 M3 VSS / VDD LOCAL addStripe）：
 
-![图 8：M8 MX、pso_llx_list 与 M3 VSS / VDD LOCAL addStripe](./images/power-stape-pso-8.png)
+![图 8：M8 MX、pso_llx_list 与 M3 VSS / VDD LOCAL addStripe](../images/power-stape-pso-8.png)
 
 图 9（M4 VSS / VDD LOCAL addStripe）：
 
-![图 9：M4 VSS / VDD LOCAL addStripe](./images/power-stape-pso-9.png)
+![图 9：M4 VSS / VDD LOCAL addStripe](../images/power-stape-pso-9.png)
 
 图 10（M5 VSS / VDD LOCAL addStripe）：
 
-![图 10：M5 VSS / VDD LOCAL addStripe](./images/power-stape-pso-10.png)
+![图 10：M5 VSS / VDD LOCAL addStripe](../images/power-stape-pso-10.png)
 
 图 11（M6 VSS / VDD 与 M7 VSS addStripe）：
 
-![图 11：M6 VSS / VDD 与 M7 VSS addStripe](./images/power-stape-pso-11.png)
+![图 11：M6 VSS / VDD 与 M7 VSS addStripe](../images/power-stape-pso-11.png)
 
 图 12（M9 channel3 pillar 与全局 M9 stripe）：
 
-![图 12：M9 channel3 pillar 与全局 M9 stripe](./images/power-stape-pso-12.png)
+![图 12：M9 channel3 pillar 与全局 M9 stripe](../images/power-stape-pso-12.png)
 
 图 13（M9 core_box pillar 与 deleteRouteBlk）：
 
-![图 13：M9 core_box pillar 与 deleteRouteBlk](./images/power-stape-pso-13.png)
+![图 13：M9 core_box pillar 与 deleteRouteBlk](../images/power-stape-pso-13.png)
 
 图 14（M7 VDD、M8 VSS/VDD、channel 定义与 core_box_new）：
 
-![图 14：M7 VDD、M8 VSS/VDD、channel 定义与 core_box_new](./images/power-stape-pso-14.png)
+![图 14：M7 VDD、M8 VSS/VDD、channel 定义与 core_box_new](../images/power-stape-pso-14.png)
 
 图 15（M9 channel1 / channel2 pillar）：
 
-![图 15：M9 channel1 / channel2 pillar](./images/power-stape-pso-15.png)
+![图 15：M9 channel1 / channel2 pillar](../images/power-stape-pso-15.png)
 
 ## 相关笔记
 
-- [TCL 脚本](./index.md)
+- [TCL 脚本](../index.md)
 - [Innovus 03 Powerplan](./innovus-03-powerplan.md)
-- [T12nm · Powerplan 做什么](../experience/t12nm/powerplan.md)
-- [T12nm · Power Switch：Core / Channel 分区与边界](../experience/t12nm/power-switch-core-channel.md)
-- [Via Pillar 下方不摆放特殊 cell](./via-pillar-pg-keepout.md)
+- [T12nm · Powerplan 做什么](../../experience/t12nm/powerplan.md)
+- [T12nm · Power Switch：Core / Channel 分区与边界](../../experience/t12nm/power-switch-core-channel.md)
+- [Via Pillar 下方不摆放特殊 cell](../via-pillar-pg-keepout.md)

@@ -186,6 +186,21 @@ timeDesign -preCTS -numPaths 50 -prefix preCTS -outDir ../report
 
 ![module_image](./images/module_image.png)
 
+```tcl
+# 1. 定区域：{llx lly urx ury}，单位 μm
+#    GUI 里选中模块后可以用 dbGet selected.box 量出来
+set box {{247.23 96.768 503.2025 273.7075}}
+
+# 2. 建 instance group，绑到这个矩形上
+createInsGroup dcu_bounds -region $box
+
+# 3. 把要约束的 cell 塞进组，支持层级通配
+addInstToInstGroup dcu_bounds "u_vcpu/u_cpu/u_ananke_dcu*"
+
+# 4. 再建同名 region 对象
+createRegion dcu_bounds $box
+```
+
 ## 相关笔记
 
 - [PR Density](./pr-density.md) —— cell density 的经验值

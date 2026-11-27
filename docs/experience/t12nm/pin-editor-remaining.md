@@ -56,4 +56,4 @@ GUI 适合「剩余大批 SIGNAL pin」按一段边填充；优先 pin（如 clo
 
 - [T12nm · Pin 不要出在 M1–M2](./pin-avoid-m1-m2.md)
 - [T12nm · Clock Port：位置 / NDR 2w2s / Shielding](./clock-port-mid-io.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)

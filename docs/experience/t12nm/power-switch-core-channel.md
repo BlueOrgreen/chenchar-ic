@@ -49,4 +49,4 @@ power switch 高度恰为 row 高度的 2 倍（1.152 µm / 0.576 µm = 2），�
 ## 相关笔记
 
 - [T12nm · Macro / Std Cell 供电（Global→Switch→Local→Memory）](./pg-term-local-vdd.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)

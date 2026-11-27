@@ -63,4 +63,4 @@ Design Browser 打开 **PG term** 可见：
 
 - [T12nm · 设计规模速览](./design-scale.md)
 - [Innovus PG Special（Memory M5）](../../tcl/innovus-pg-special.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)

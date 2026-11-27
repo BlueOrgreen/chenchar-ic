@@ -29,6 +29,6 @@ globalNetConnect VDD_LOCAL -type pgpin -pin {VDD} -inst * -powerDomain PD_PSO -o
 ## 相关笔记
 
 - [TCL 脚本](./index.md)
-- [Innovus 03 Powerplan](./innovus-03-powerplan.md)
-- [Power Switch Stapling Stripe（power_stape_pso）](./power-stape-pso.md)
+- [Innovus 03 Powerplan](./t12nm-flow/innovus-03-powerplan.md)
+- [Power Switch Stapling Stripe（power_stape_pso）](./t12nm-flow/power-stape-pso.md)
 - [T12nm · Powerplan 做什么](../experience/t12nm/powerplan.md)

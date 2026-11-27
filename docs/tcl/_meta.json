@@ -7,10 +7,11 @@
   "ccopt-target-skew",
   "pt-report-power",
   "innovus-estimate-area",
-  "innovus-01-import-design",
-  "innovus-02-floorplan",
-  "innovus-03-powerplan",
-  "power-stape-pso",
+  {
+    "type": "dir",
+    "name": "t12nm-flow",
+    "label": "T12nm Flow"
+  },
   "m10-power-stripe",
   "globalnetconnect-vdd-override",
   "power-via-add-delete",

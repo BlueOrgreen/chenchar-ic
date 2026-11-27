@@ -190,7 +190,7 @@ Memory（PD_PSO 区）
 
 对应本项目：高层 **VDD_CORE / TVDD** 这类常供电网络接到这些 cell 的 secondary pin，普通 std cell 只接 M1/M2 的 **VDD_LOCAL**（见上文「Power Switch 与高低层」）。
 
-**T12nm 中 tap cell 的 secondary PG pin（VPP）逻辑连接到 VDD_CORE。** 脚本佐证：[power_stape_pso](../../tcl/power-stape-pso.md) 图 1 先按 domain 连（PD_AW_ON 域 VPP→VDD_CORE、PD_PSO 域 VPP→VDD_LOCAL）；随后 [Innovus 03 Powerplan](../../tcl/innovus-03-powerplan.md) 图 3 对 `*VPP_VSS` cell（tap cell）先 `setPGPinUseSignalRoute` 让 VPP 走 signal route，再 `globalNetConnect VDD_CORE -type pgpin -pin VPP ... -override` 统一重连到 **VDD_CORE**。
+**T12nm 中 tap cell 的 secondary PG pin（VPP）逻辑连接到 VDD_CORE。** 脚本佐证：[power_stape_pso](../../tcl/t12nm-flow/power-stape-pso.md) 图 1 先按 domain 连（PD_AW_ON 域 VPP→VDD_CORE、PD_PSO 域 VPP→VDD_LOCAL）；随后 [Innovus 03 Powerplan](../../tcl/t12nm-flow/innovus-03-powerplan.md) 图 3 对 `*VPP_VSS` cell（tap cell）先 `setPGPinUseSignalRoute` 让 VPP 走 signal route，再 `globalNetConnect VDD_CORE -type pgpin -pin VPP ... -override` 统一重连到 **VDD_CORE**。
 
 **Core 区域 cell 的电源连接结构（物理）：** tapcell 的连接即是 std cell 的连接——从 **VPP** 出发往上层，接到 **power switch 附近的 pillar**，之后连接 **power switch**：
 
@@ -204,7 +204,7 @@ power switch 附近的 pillar
 power switch
 ```
 
-pillar 即 power switch cell 上的 stapling / via pillar，其创建脚本见 [power_stape_pso](../../tcl/power-stape-pso.md)。
+pillar 即 power switch cell 上的 stapling / via pillar，其创建脚本见 [power_stape_pso](../../tcl/t12nm-flow/power-stape-pso.md)。
 
 
 ## Powerplan 质量检查
@@ -223,5 +223,5 @@ pillar 即 power switch cell 上的 stapling / via pillar，其创建脚本见 [
 - [T12nm · Macro / Std Cell 供电（Global→Switch→Local→Memory）](./pg-term-local-vdd.md)
 - [T12nm · Power Switch：Core / Channel 与边界](./power-switch-core-channel.md)
 - [Innovus PG Special（Memory M5）](../../tcl/innovus-pg-special.md)
-- [Innovus 03 Powerplan 脚本](../../tcl/innovus-03-powerplan.md)
+- [Innovus 03 Powerplan 脚本](../../tcl/t12nm-flow/innovus-03-powerplan.md)
 - [Via Pillar 下方不摆放特殊 cell（PG DRC）](../../tcl/via-pillar-pg-keepout.md)

@@ -32,10 +32,10 @@ echo "END : 01_innovus_import_design $rundate" >> ../report/runtime.log
 
 ## 原图
 
-![Innovus 01 import design](./images/innovus-01-import-design.png)
+![Innovus 01 import design](../images/innovus-01-import-design.png)
 
 ## 相关笔记
 
-- [TCL 脚本](./index.md)
-- [Innovus CCOpt CTS 脚本](./innovus-ccopt-cts.md)
-- [Innovus 估算 Chip 面积](./innovus-estimate-area.md)
+- [TCL 脚本](../index.md)
+- [Innovus CCOpt CTS 脚本](../innovus-ccopt-cts.md)
+- [Innovus 估算 Chip 面积](../innovus-estimate-area.md)

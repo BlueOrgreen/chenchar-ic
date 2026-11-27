@@ -44,6 +44,6 @@ date: 2026-09-20
 
 ## 相关笔记
 
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)
 - [T12nm · Dummy TCD（校准 / 摆角或 channel）](./tcd-process-calibration.md)
 - [T12nm · 宽高 / CoreToDie 与 FinFET 隔点](./core-to-die-finfet-pitch.md)

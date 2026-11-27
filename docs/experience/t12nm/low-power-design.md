@@ -112,4 +112,4 @@ VDD1 ──► Power Switch (VIN) ──► VDD1_SW ──► VA2
 - [T12nm · 为何 Signoff 后还要看 IR Drop](./ir-drop-after-signoff.md) —— IR Drop 问答单独成篇
 - [T12nm · Macro / Std Cell 供电（Global→Switch→Local→Memory）](./pg-term-local-vdd.md)
 - [T12nm · Power Switch：Core / Channel 与边界](./power-switch-core-channel.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)

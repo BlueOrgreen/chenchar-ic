@@ -18,10 +18,19 @@ description: chenchar-ic TCL 脚本收集区
 - [set_ccopt_property target_skew](./ccopt-target-skew.md)
 - [PT 查看功耗](./pt-report-power.md)
 - [Innovus 估算 Chip 面积](./innovus-estimate-area.md)
-- [Innovus 01 Import Design](./innovus-01-import-design.md)
-- [Innovus 02 Floorplan](./innovus-02-floorplan.md)
-- [Innovus 03 Powerplan](./innovus-03-powerplan.md)
-- [Power Switch Stapling Stripe（power_stape_pso）](./power-stape-pso.md)
+
+### T12nm 项目 Flow
+
+- [01 Import Design](./t12nm-flow/innovus-01-import-design.md)
+- [02 Floorplan](./t12nm-flow/innovus-02-floorplan.md)
+- [03 Powerplan](./t12nm-flow/innovus-03-powerplan.md)
+- [04 Placeopt](./t12nm-flow/innovus-04-placeopt.md)
+- [05 CTS](./t12nm-flow/innovus-05-cts.md)
+- [06 CTS Opt](./t12nm-flow/innovus-06-ctsopt.md)
+- [Power Switch Stapling Stripe（power_stape_pso）](./t12nm-flow/power-stape-pso.md)
+
+### 其它脚本
+
 - [M10 Power Stripe（addStripe M10）](./m10-power-stripe.md)
 - [globalNetConnect 覆盖 VDD 逻辑连接](./globalnetconnect-vdd-override.md)
 - [PowerVia 打上与删除（dual_rail_via1）](./power-via-add-delete.md)

@@ -35,6 +35,9 @@ date: 2026-10-08
 
 ```tcl
 get_ccopt_property <pin> sink_type
+
+get_ccopt_property sink_type -pin u_vcpu/u_cpu/u_ananke_dpu/u_dpu_ldst/RC_CG_HIER_INST951/RC_CGIC_INST_clone_clone/CK
+
 ```
 
 用来确认某个 pin 被 CCOpt 当成 stop / through / ignore / exclude / floating 中的哪一种。

@@ -95,4 +95,4 @@ setPinAssignMode -pinEditInBatch false
 ## 相关笔记
 
 - [Powerplan 做什么](./powerplan.md)（M1–M3 DP、via1 延后、dual rail）
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)

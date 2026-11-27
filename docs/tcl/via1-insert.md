@@ -181,6 +181,6 @@ verify_drc -limit 0 -check_only regular
 
 - [TCL 脚本](./index.md)
 - [PowerVia 打上与删除（dual_rail_via1）](./power-via-add-delete.md)
-- [Power Switch Stapling Stripe（power_stape_pso）](./power-stape-pso.md)
-- [Innovus 03 Powerplan](./innovus-03-powerplan.md)
+- [Power Switch Stapling Stripe（power_stape_pso）](./t12nm-flow/power-stape-pso.md)
+- [Innovus 03 Powerplan](./t12nm-flow/innovus-03-powerplan.md)
 - [T12nm · Powerplan 做什么](../experience/t12nm/powerplan.md)

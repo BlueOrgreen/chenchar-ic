@@ -199,25 +199,25 @@ editTrim -type float -nets VSS
 
 图 1（restoreDesign 与 editPowerVia 阶梯）：
 
-![图 1：restoreDesign 与 editPowerVia 阶梯](./images/innovus-03-powerplan-1.png)
+![图 1：restoreDesign 与 editPowerVia 阶梯](../images/innovus-03-powerplan-1.png)
 
 图 2（editPowerVia 与 memory M5/M6 stripe）：
 
-![图 2：editPowerVia 与 memory M5/M6 stripe](./images/innovus-03-powerplan-2.png)
+![图 2：editPowerVia 与 memory M5/M6 stripe](../images/innovus-03-powerplan-2.png)
 
 图 3（memory M7/M8 stripe 与 VPP 处理）：
 
-![图 3：memory M7/M8 stripe 与 VPP 处理](./images/innovus-03-powerplan-3.png)
+![图 3：memory M7/M8 stripe 与 VPP 处理](../images/innovus-03-powerplan-3.png)
 
 图 4（tiehi pin 重连、verify 与存盘）：
 
-![图 4：tiehi pin 重连、verify 与存盘](./images/innovus-03-powerplan-4.png)
+![图 4：tiehi pin 重连、verify 与存盘](../images/innovus-03-powerplan-4.png)
 
 ## 相关笔记
 
-- [TCL 脚本](./index.md)
+- [TCL 脚本](../index.md)
 - [Innovus 02 Floorplan](./innovus-02-floorplan.md)
-- [Innovus PG Special（Memory M5）](./innovus-pg-special.md)
+- [Innovus PG Special（Memory M5）](../innovus-pg-special.md)
 - [Power Switch Stapling Stripe（power_stape_pso）](./power-stape-pso.md)
-- [T12nm · Powerplan 做什么](../experience/t12nm/powerplan.md)
-- [Via Pillar 下方不摆放特殊 cell](./via-pillar-pg-keepout.md)
+- [T12nm · Powerplan 做什么](../../experience/t12nm/powerplan.md)
+- [Via Pillar 下方不摆放特殊 cell](../via-pillar-pg-keepout.md)

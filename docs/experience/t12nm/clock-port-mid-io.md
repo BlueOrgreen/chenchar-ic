@@ -31,6 +31,41 @@ date: 2026-09-20
 
 具体 `add_ndr` / `create_route_type` / shield 命令以项目 CTS、时钟约束脚本为准（可与 `cts_w2s2` 一类规则对照）。
 
+
+## 加shielding是针对clock net还是data path的信号线？
+
+主要是 clock net， 在clock net 2侧铺 vss，从而避免 串扰和噪声。
+
+
+
+**data path一般不铺shielding**：
+
+1.线太多，加的话面积、拥塞、功耗扛不住  
+
+2.信号线一般通过 加spacing、NDR、高层、修SI来处理
+
+3.加shielding也是对关键路径的data path加 shielding
+
+
+**SI有哪些？**
+
+1.**crosstalk** 串扰带来dela delay；data path上普遍存在，只影响时序，可以用 **report_timing -crosstalk** 来分析，如果时序收敛则可以不修复
+
+2.**noise** 电平翻转，在PT里必须清掉(report_noise)
+
+
+**具体修SI？**
+
+1.绕线阶段就让工具避开串扰， **setDelayCalMode -SIAware true**
+
+2.加 spacing、加NDR，**add_ndr -name si_1p5s -spacing_multiplier {M4:M6 1.5}** **setAttribute -net $net -non_default_rule si_1p5s**
+
+3.换层或指定走线层，把长关键线放到中层或厚金属，主要收益是降电阻、避开拥挤和长并行
+
+4.**post-route** 后脚步执行 **opeDesign -postRoute -si**
+
+5.对局部加 shielding
+
 ## 备注
 
 - 「中间」相对的是本边 IO port 的排布范围；具体坐标结合 `editPin` / pin 区域调整。
@@ -39,5 +74,5 @@ date: 2026-09-20
 ## 相关笔记
 
 - [T12nm · Pin 不要出在 M1–M2](./pin-avoid-m1-m2.md)
-- [Innovus 02 Floorplan](../../tcl/innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](../../tcl/t12nm-flow/innovus-02-floorplan.md)
 - [Innovus CCOpt CTS 脚本](../../tcl/innovus-ccopt-cts.md)

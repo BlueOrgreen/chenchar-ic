@@ -26,7 +26,7 @@ addStripe \
 1. 提示符不可见（左侧被窗口边界截断），以上两行按原图顺序逐行转录。
 2. 命令上方另有两条左侧截断行：「`a>) (6...`」「`imit 1`」；下方两条：「`for M...`」「`d ter`」。左侧不可辨认，无法判断是命令还是回显，未收录进正文（不臆造），需要时请对照下图。
 3. `addStripe` 以行尾 `\` 续行，续行缩进（8 空格）照录。
-4. `-power_domains` 拼写照录，**存疑**：与 [power_stape_pso](./power-stape-pso.md) 转录注记中的 `-powerDomains` 写法并存，两处均照录未改。
+4. `-power_domains` 拼写照录，**存疑**：与 [power_stape_pso](./t12nm-flow/power-stape-pso.md) 转录注记中的 `-powerDomains` 写法并存，两处均照录未改。
 
 ## 原图
 
@@ -35,6 +35,6 @@ addStripe \
 ## 相关笔记
 
 - [TCL 脚本](./index.md)
-- [Innovus 03 Powerplan](./innovus-03-powerplan.md)
-- [Power Switch Stapling Stripe（power_stape_pso）](./power-stape-pso.md)
+- [Innovus 03 Powerplan](./t12nm-flow/innovus-03-powerplan.md)
+- [Power Switch Stapling Stripe（power_stape_pso）](./t12nm-flow/power-stape-pso.md)
 - [T12nm · Powerplan 做什么](../experience/t12nm/powerplan.md)

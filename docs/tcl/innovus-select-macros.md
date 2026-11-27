@@ -88,5 +88,5 @@ comment_def_header_for_share ../data/macro_place.def
 
 ## 相关笔记
 
-- [Innovus 02 Floorplan](./innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](./t12nm-flow/innovus-02-floorplan.md)
 - [T12nm · Dirty Memory 靠近 IO Port](../experience/t12nm/dirty-memory-near-io.md)

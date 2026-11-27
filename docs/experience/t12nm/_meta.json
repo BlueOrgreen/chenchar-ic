@@ -23,6 +23,7 @@
   "hold-time-analysis",
   "hold-phc-too-many-crpr",
   "ocv-setting",
+  "corner-interview",
   "tie-cell",
   "timing-eco-refineplace",
   "timing-optimization",
@@ -33,5 +34,21 @@
   "power-switch-nwell-type",
   "ir-drop-after-signoff",
   "power-switch-congestion",
-  "flow-checklist"
+  "flow-checklist",
+  "chipFinish",
+  {
+    "type": "dir",
+    "name": "eco",
+    "label": "ECO"
+  },
+  {
+    "type": "dir",
+    "name": "drc",
+    "label": "DRC 问题"
+  },
+  {
+    "type": "dir",
+    "name": "result-report",
+    "label": "Reports"
+  }
 ]

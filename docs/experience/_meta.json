@@ -2,6 +2,11 @@
   "index",
   {
     "type": "dir",
+    "name": "knowledge",
+    "label": "基础知识"
+  },
+  {
+    "type": "dir",
     "name": "t12nm",
     "label": "T12nm"
   }

@@ -137,5 +137,5 @@ memory addStripe        →  在 TEM5N28HPC* mem 上铺 M5 VDD_LOCAL stripe
 ## 相关笔记
 
 - [TCL 脚本](./index.md)
-- [Innovus 02 Floorplan](./innovus-02-floorplan.md)
+- [Innovus 02 Floorplan](./t12nm-flow/innovus-02-floorplan.md)
 - [Innovus 估算 Chip 面积](./innovus-estimate-area.md)
