@@ -47,5 +47,5 @@ date: 2026-11-16
 ## 相关笔记
 
 - [LEF / lib / SDC 文件描述什么](./lef-file.md)
-- [Chip Finish & StarRC 需要哪些文件](../t12nm/chipFinish.md)
+- [Chip Finish & StarRC 需要哪些文件](../../experience/t12nm/chipFinish.md)
 - [CMOS 管基础（NMOS 结构 / 源漏）](./cmos-transistor.md)

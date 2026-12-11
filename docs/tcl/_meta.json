@@ -29,10 +29,12 @@
   "high-opt",
   "power-aware-opt",
   "eco-delete-repeater",
+  "function-eco-clock-reconnect",
   "ccopt-clock-tree-debug",
   "cts-related-scripts",
   "hilite-path",
   "insert-port-buffer",
+  "add-antenna-diode",
   {
     "type": "dir",
     "name": "check",

@@ -8,5 +8,20 @@
     "type": "dir",
     "name": "basics",
     "label": "基础"
+  },
+  {
+    "type": "dir",
+    "name": "technology",
+    "label": "工艺"
+  },
+  {
+    "type": "dir",
+    "name": "interview",
+    "label": "面试题"
+  },
+  {
+    "type": "dir",
+    "name": "case-analysis",
+    "label": "案例分析"
   }
 ]

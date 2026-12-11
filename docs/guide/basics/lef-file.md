@@ -13,7 +13,7 @@ date: 2026-11-16
 
 ## LEF 一句话
 
-LEF（Library Exchange Format）是 **cell / macro 的物理抽象**：占多大、pin 在哪一层哪个位置、内部哪里不能走线。它不含晶体管，也不含完整版图，是给 P&R 工具看的“物理接口说明书”。
+LEF（Library Exchange Format）是 **cell / macro 的物理抽象**：占多大、pin 在哪一层哪个位置、内部哪里不能走线。
 
 核心就三样：**几何（SIZE / SITE）、pin 位置、OBS**，再加上 CLASS / ORIGIN / SYMMETRY 这些摆放属性。
 
@@ -87,27 +87,18 @@ Innovus 做 P&R 两个都要；StarRC 抽 RC 也是 Tech LEF + Cell LEF + DEF �
 >
 > lib可以用来计算 Cell Delay，其由 Input Transition 和 output load 决定
 
-### 层次
+### 时序库有哪些信息
 
-```text
-library
-  └─ cell
-       └─ pin
-            └─ timing
-```
+![.lib 文件：pin(Z) 的 direction、function、capacitance、timing，以及 cell_rise / rise_transition / cell_fall 查找表](./images/liberty-lib-info.png)
 
-- **library 级**：单位、delay model（NLDM / CCS）、operating conditions（PVT）、查表模板
-- **cell 级**：area、leakage、下面若干 pin
-- **pin 级**：direction、capacitance、function、DRC 上限
-- **timing 级**：`related_pin`、`cell_rise` / `cell_fall`、`rise_transition` / `fall_transition`，setup / hold 的 `rise_constraint` / `fall_constraint`
+- max transition 约束值
+- PVT
+- cell delay 计算 table
+- output transition 计算 table
+- leakage power 值
+- cell function
+- 各信号 direction、related pg pin
 
-Cell Delay 的查表就是二维的：
-
-```text
-index_1 = Input Transition
-index_2 = output load
-表里的值 = 延迟
-```
 
 同一个 cell，输入越慢、负载越大，延迟越大。
 
@@ -174,7 +165,7 @@ output_current_fall () {
 
 SDC（Synopsys Design Constraints，Tcl 语法）描述的是 **design 要满足什么时序**：约束对象是 design 的端口、时钟、路径，而不是 cell 本身。lib 说 cell 有多快，SDC 说你的设计要多快。
 
-### 1. 单位设置
+#### 1. 单位设置
 
 ```tcl
 set_units -time ns -capacitance pF -voltage V -current mA
@@ -182,7 +173,7 @@ set_units -time ns -capacitance pF -voltage V -current mA
 
 工具默认单位和 lib / 工艺不一致时，数值会差几个数量级。先定单位，后面所有数字才有意义。
 
-### 2. DRV 设置
+#### 2. DRV 设置
 
 ```tcl
 set_max_transition 0.15 [current_design]
@@ -192,7 +183,7 @@ set_max_capacitance 0.5 [current_design]
 
 这是给综合 / PR 优化设的**上限**（design rule violation），不是时序路径。超了会报 DRV violation，工具在优化时顺带修。
 
-### 3. IO port 的驱动
+#### 3. IO port 的驱动
 
 ```tcl
 set_driving_cell -lib_cell BUFX4 -pin Z [all_inputs]
@@ -202,7 +193,7 @@ set_input_transition 0.05 [all_inputs]
 
 告诉工具 input 端口外面是什么在驱动它。不设就等于假设理想驱动、输入 slew 为 0，进来第一级 cell 的 delay 会算得偏乐观。
 
-### 4. 创建时钟
+#### 4. 创建时钟
 
 ```tcl
 create_clock -name clk -period 1.0 -waveform {0 0.5} [get_ports clk]
@@ -215,7 +206,7 @@ create_clock -name clk -period 1.0 -waveform {0 0.5} [get_ports clk]
 - `set_clock_transition`：时钟沿的 slew
 - `set_clock_groups -asynchronous`：异步时钟域，不用做时序分析
 
-### 5. 时序例外
+#### 5. 时序例外
 
 ```tcl
 set_false_path       -from [get_ports test_mode] -to [all_registers]
@@ -228,7 +219,7 @@ set_multicycle_path 2 -setup -from [get_clocks clk_slow] -to [get_clocks clk]
 
 例外写多了容易把真问题盖掉，signoff 前要逐条 review。
 
-### 6. input / output delay
+#### 6. input / output delay
 
 ```tcl
 set_input_delay  -clock clk 0.3 [get_ports data_in*]
@@ -237,13 +228,10 @@ set_output_delay -clock clk 0.4 [get_ports data_out*]
 
 描述端口**外部**的延迟：input delay 是上游逻辑到端口的时间，output delay 是端口到下游寄存器的时间。和第 3 条的驱动一起，IO 约束才完整。
 
-### 在后端流程里
-
-SDC 从综合一路传到 PR、CTS（CCOpt 读 SDC 建 tree）、PT signoff，**同一份 SDC 贯穿全流程**。改了约束要全流程同步，否则 PR 优化的目标和 signoff 检查的口径对不上。
 
 ## 相关笔记
 
-- [Chip Finish & StarRC 需要哪些文件](../t12nm/chipFinish.md)
+- [Chip Finish & StarRC 需要哪些文件](../../experience/t12nm/chipFinish.md)
 - [CMOS 管基础（NMOS 结构 / 源漏）](./cmos-transistor.md)
-- [Placement OCV Setting（ssg corner）](../t12nm/ocv-setting.md)
-- [T12nm 有哪些 Corner 怎么答](../t12nm/corner-interview.md)
+- [Placement OCV Setting（ssg corner）](../../experience/t12nm/ocv-setting.md)
+- [T12nm 有哪些 Corner 怎么答](../../experience/t12nm/corner-interview.md)

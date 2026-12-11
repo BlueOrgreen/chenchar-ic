@@ -2,12 +2,12 @@
   "index",
   {
     "type": "dir",
-    "name": "knowledge",
-    "label": "基础知识"
+    "name": "t12nm",
+    "label": "T12nm"
   },
   {
     "type": "dir",
-    "name": "t12nm",
-    "label": "T12nm"
+    "name": "project-interview",
+    "label": "项目面试"
   }
 ]

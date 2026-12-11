@@ -14,15 +14,6 @@ description: 按工艺与项目沉淀的签核口径、指标与踩坑记录
 - 指标与目标值
 - 可选：背景、例外、和其它指标的关系
 
-## 基础知识
-
-器件与基础概念：
-
-- [CMOS 管基础（NMOS 结构 / 源漏 / CMOS 反相器）](./knowledge/cmos-transistor.md)
-- [LEF / lib / SDC 文件描述什么](./knowledge/lef-file.md)
-- [数字后端输入需要哪些文件](./knowledge/pd-input-files.md)
-- [Transition（slew）](./knowledge/transition.md)
-
 ## 按工艺
 
 本站 T12nm 条目对应项目：**12nm ARM A55**（设计名 `ananke_core`）。
@@ -66,3 +57,7 @@ description: 按工艺与项目沉淀的签核口径、指标与踩坑记录
 - [T12nm · ECO 问答：从 PT 变更到 Innovus 落地](./t12nm/eco/eco-qa.md)
 - [T12nm · DRC 问题整理](./t12nm/drc/index.md)
 - [T12nm · Reports（各阶段结果报告）](./t12nm/result-report/index.md)
+
+## 项目面试
+
+- [芯动科技 2027 届数字后端面经](./project-interview/innosilicon-2027-backend-interview.md)

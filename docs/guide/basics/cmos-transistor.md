@@ -19,15 +19,6 @@ date: 2026-11-16
 - 栅极下面是薄薄一层 **SiO2 栅氧**；两边厚的是场氧，用来隔离。
 - 最上面橙色 / 黄色那条是 **Poly（多晶硅）栅极**。栅氧 + Poly 合起来才是 gate 结构。
 
-## 源极和漏极怎么分
-
-结构上两边一模一样，都是 N+，名字是按**电位和电流方向**叫的：
-
-- **NMOS**：接高电位的一边是 **漏极（Drain）**，接低电位的一边是 **源极（Source）**。电子从源极流向漏极，传统电流方向反过来。
-- **PMOS**：反过来，接高电位的是源极，接低电位的是漏极。
-
-所以同一颗管子，换个接法，源漏的叫法就换了。
-
 ## 怎么导通
 
 - **NMOS**：`Vgs > Vt` 时，正栅压把 P 衬底表面的电子吸到栅氧下面，形成一层 N 型反型层（沟道），源漏导通。
@@ -42,6 +33,12 @@ CMOS = complementary MOS，NMOS 和 PMOS 互补着用。以反相器为例：
 - 输入 1：NMOS 导通、PMOS 关断 → 输出接 GND → 0
 - 稳态时上下总有一个关着，VDD 到 GND 没有直流通路 → 静态只耗 leakage
 
+反相器：其实就是 NMOS + PMOS。
+
+![CMOS 反相器剖面：N-well 里的 PMOS + P 衬底上的 NMOS](./images/cmos-inverter-cross-section.png)
+
+![Tapcell 剖面示意](./images/tapcell-cross-section.png)
+
 这也接上之前的结论：**翻转时才有动态电流**（给负载电容充放电），静止时只剩漏电；IR drop 的电流尖峰也就出现在翻转那一刻。
 
 ## 和 12nm 的关系
@@ -51,6 +48,6 @@ CMOS = complementary MOS，NMOS 和 PMOS 互补着用。以反相器为例：
 ## 相关笔记
 
 - [Transition（slew）](./transition.md)
-- [HVT / SVT / LVT 的 PPA 差异](../t12nm/low-power-design.md)
-- [Leakage 优化：VT Swap](../t12nm/leakage-optimization.md)
-- [为何 Signoff 后还要看 IR Drop](../t12nm/ir-drop-after-signoff.md)
+- [HVT / SVT / LVT 的 PPA 差异](../../experience/t12nm/low-power-design.md)
+- [Leakage 优化：VT Swap](../../experience/t12nm/leakage-optimization.md)
+- [为何 Signoff 后还要看 IR Drop](../../experience/t12nm/ir-drop-after-signoff.md)
