@@ -2,5 +2,6 @@
   "index",
   "template",
   "drc-route-via1-spacing",
-  "drc-pg-tapcell-pg-short"
+  "drc-pg-tapcell-pg-short",
+  "drc-place-unconnpin-memory-cen"
 ]

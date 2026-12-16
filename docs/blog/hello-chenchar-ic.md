@@ -18,7 +18,11 @@ date: 2026-09-15
 
 ![Innovus 常用快捷键与 Design Browser](./images/innovus-shortcuts.png)
 
-重学计划: 
+选中 pg metal 然后按住shift + R: 可以进行拖动和缩短metal的长度
+
+选中某条 pg metal 然后按 q: 可以打开 Attribute Editor弹窗
+
+#### 重学计划: 
 
 2026.11.16:
 
@@ -31,4 +35,25 @@ date: 2026-09-15
 2026.12.08
 
 开始学习第4个视频
-       
+    
+2026.12.14
+
+开始学习 第5个视频(2026.08.05)
+
+
+
+
+#### 钉钉文档
+
+`分析 data flow` / `分配 module摆放` / `摆放port` / `创建 region`
+
+[A7 data flow后端教程](https://alidocs.dingtalk.com/i/nodes/2X3LRMZdxkAJpReGlpRKWGgrBYeOq5Ew?utm_scene=team_space&utm_medium=dingdoc_doc_plugin_card&utm_source=dingdoc_doc)
+
+
+A7Core每周实战笔记
+
+[A7Core每周实战笔记]
+
+
+
+

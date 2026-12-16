@@ -71,6 +71,34 @@ date: 2026-11-30
 - **CTS 后**：时钟变成 propagated，latency / skew 都是真实值
 - 所以 CTS 之后 setup/hold 会明显变化，需要再修一轮
 
+
+## cts 阶段 的 clock net 是逻辑的，要到 routing阶段才是 物理的
+
+#### CTS 做完后真实存在的：
+
+- clock buffer/ inverter （包括其位置，已经摆放进row）
+- 树的拓扑（谁驱动谁，几级）
+
+#### 此时 clock net 本身还没绕成 metal，在版图中看到的还是 飞线，工具算延时用的是 early global route估算的 RC
+
+
+#### Routing 阶段才变成物理的
+
+到 routeDesign 时
+
+- clock net 优先绕，通常先于 signal net
+- 按 NDR走: 双倍线宽、双倍间距
+- 关键时钟加 shielding
+
+
+#### 实际影响
+
+- cts后看的 skew是估算值，route后会变要重新看
+- post-route 后还要修一轮 setup/hold
+
+
+> 一句话: CTS 定树和 buffer，routing 才把 clock net 变成真正的金属；CTS 的 skew 是估的，route 后才是真的。
+
 ## 相关笔记
 
 - [CTS 要点：Sink Type / SDC→CCOpt / Clock NDR / Routing](../../experience/t12nm/cts.md)

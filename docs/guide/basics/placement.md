@@ -18,15 +18,13 @@ date: 2026-11-30
 
 ## 图里在讲什么
 
-图从左到右正好是三阶段：
-
-- **左（Coarse placement）**：cell 大致落在 core 里，但没对齐 row，允许重叠
-- **中（RefinePlace）**：cell 落到 row 上；虚线标的是“逻辑连接 net”，说明逻辑上相连的 cell 被放得比较近
-- **右（优化后）**：插了 buffer、挪了 cell，路径变短、拥塞缓解
+- **（Coarse placement）**：cell 大致落在 core 里，但没对齐 row，允许重叠
+- **（RefinePlace）**：cell 落到 row 上；虚线标的是“逻辑连接 net”，说明逻辑上相连的 cell 被放得比较近
+- **（优化后）**：插了 buffer、挪了 cell，路径变短、拥塞缓解
 
 图底部那句很关键：**逻辑 net 对应的线延时是通过 early global route 估算得到的。**
 
-## 1. Coarse placement：粗摆
+1. `Coarse placement：粗摆`
 
 这一步只决定“大致放哪”：
 
@@ -37,7 +35,7 @@ date: 2026-11-30
 
 它输出的是一个粗略布局，给后两步做基础。
 
-## 2. RefinePlace：落到 row 上
+2. `RefinePlace：落到 row 上`
 
 粗摆的 cell 是“飘”的，这一步做合法化：
 
@@ -48,7 +46,7 @@ date: 2026-11-30
 
 Innovus 里对应 `refinePlace`，之后用 `checkPlace` 检查摆放合法性。
 
-## 3. 时序 & congestion 优化
+3. `时序 & congestion 优化`
 
 布局合法之后，再围绕时序和拥塞做优化：
 
@@ -60,7 +58,33 @@ Innovus 里对应 `refinePlace`，之后用 `checkPlace` 检查摆放合法性�
 
 `place_opt_design` 把这三步串起来跑，内部就是 global place → legalize → timing / DRV / congestion / density 优化。
 
-### 优化阶段会插 buffer 吗
+
+#### placement 阶段的目标
+
+- 把所有std cell 摆放到core区域
+- 满足时序要去（setup、max_transition）
+- net length 较短（避免detour）
+- congestion 合理（overflow `小于 1.5%` 都认为是ok的）
+- cell density 合理
+
+
+因此会施加约束(timing 约束和phsical 约束)
+
+`phsical 约束`
+
+```tcl
+setPlaceMode -place_global_reorder_scan false -place_global_ignore_scan true
+
+setPlaceMode -congEffort high (low medium)
+
+setPlaceMode -place_global_uniform_density true
+```
+
+`timging 约束`
+
+细分group path、 设置uncertainty
+
+#### 优化阶段会插 buffer 吗
 
 会。图右侧那个标着 **buffer** 的方块，就是优化阶段插进去的。
 
@@ -83,7 +107,7 @@ Innovus 里对应 `refinePlace`，之后用 `checkPlace` 检查摆放合法性�
 1. **这里插的是 data path buffer，不是 clock buffer。** Clock tree 的 buffer 归 CTS，placement 阶段时钟还是理想的，只做 clock-aware placement（比如 ICG 靠近扇出寄存器）。
 2. **placement 插的 buffer 基于估算。** 线延迟还是 early global route 估的，route 后真实 RC 出来，这些 buffer 可能被保留、resize，或者在 post-route opt 里被删掉重来。
 
-## 为什么 placement 阶段的时序不能全信
+#### 为什么 placement 阶段的时序不能全信
 
 因为还没 detailed route：
 
@@ -94,12 +118,22 @@ routing  ：真实绕线 → 提取 RC → 时序才准
 
 所以 placement 阶段要设 OCV / derate，让优化目标贴近 signoff；真正的结论还是要等 route 后提取再看。
 
-## 常见检查指标
+#### 常见检查指标
 
 - **congestion / overflow**：局部绕线资源够不够
 - **density**：cell 密度是否过高
 - **WNS / TNS**：时序收敛趋势
 - **max_transition / max_cap**：DRV 有没有压住
+
+
+#### 做完placement 检查timing时（pre-cts阶段） 为什么检查setup 而hold不需要检查
+
+`可以先修setup`: setup 的计算公式受data path delay、 时钟周期和skew影响，时钟周期在sdc文件已经定义，数据路径也在 placement 阶段基本成型，pre-cts阶段的 skew 在uncertainty中预估包含了（skew一般是小量）；
+
+此时检查 setup timing 可以先优化修一轮 setup（size cell、挪cell、插buffer），可以先修一些问题从而减轻做完CTS后继续修复setup的压力（cts后时钟树已经建立，动一下牵一发动全身）
+
+`hold 不作为收敛目标`: hold的计算公式是 arrival time - require time(capture time + hold)，这个阶段skew会占住主导，pre-cts阶段 skew为 0，而做完CTS后产生 插一堆 clock buffer、产生真实的skew，会让 hold 状态大改
+
 
 ## 相关笔记
 
