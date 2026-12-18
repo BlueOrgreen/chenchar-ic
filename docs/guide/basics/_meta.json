@@ -4,6 +4,7 @@
   "pvt-mmmc",
   "cmos-transistor",
   "inverter",
+  "flip-flop",
   "physical-cell",
   "lef-file",
   "pd-input-files",

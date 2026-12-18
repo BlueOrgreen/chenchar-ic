@@ -21,6 +21,7 @@ description: chenchar-ic 芯片知识库入口
 - [PVT 与 MMMC（Multi-Mode Multi-Corner）](./basics/pvt-mmmc.md)
 - [CMOS 管基础（NMOS 结构 / 源漏 / CMOS 反相器）](./basics/cmos-transistor.md)
 - [反相器（Inverter）](./basics/inverter.md)
+- [触发器是什么](./basics/flip-flop.md)
 - [Physical Cell（EndCap / TapCell / Decap）](./basics/physical-cell.md)
 - [LEF / lib / SDC 文件描述什么](./basics/lef-file.md)
 - [数字后端输入需要哪些文件](./basics/pd-input-files.md)
@@ -43,3 +44,4 @@ description: chenchar-ic 芯片知识库入口
 ### 案例分析
 
 - [时序报告分析：从 Fanout / Cap / Transition 看违例](./case-analysis/timing-report-violation.md)
+- [Transition 违例分析：高扇出 + 长线，ECO 插 Buffer Offload](./case-analysis/transition-violation-buffer-insert.md)

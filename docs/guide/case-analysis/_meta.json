@@ -1,3 +1,4 @@
 [
-  "timing-report-violation"
+  "timing-report-violation",
+  "transition-violation-buffer-insert"
 ]
